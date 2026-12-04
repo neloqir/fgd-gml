@@ -1,0 +1,28 @@
+[package]
+name = "fgd-gml"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Fast converter for GSI Fundamental Geospatial Data (基盤地図情報) GML: vector to GeoJSON, DEM to merged GeoTIFF / Terrain-RGB. Single binary, no GDAL"
+license = "MIT OR Apache-2.0"
+authors = ["Neloqir Labs"]
+repository = "https://github.com/neloqir/fgd-gml"
+readme = "README.md"
+keywords = ["gis", "japan", "geojson", "geotiff", "dem"]
+categories = ["science::geo", "command-line-utilities", "parser-implementations"]
+
+[lib]
+name = "fgd_gml"
+
+[[bin]]
+name = "fgd"
+path = "src/main.rs"
+
+[dependencies]
+quick-xml = { version = "0.37", features = ["encoding"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+flate2 = "1"
+
+[profile.release]
+lto = "thin"
